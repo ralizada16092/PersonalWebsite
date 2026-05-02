@@ -2,7 +2,7 @@
 
 A dark-themed personal portfolio website built with HTML, CSS, and JavaScript as part of the **SITE 1101: Principles of Information Systems** course at ADA University.
 
-🌐 **Live Website:** [https://ralizada16092.github.io](https://ralizada16092.github.io)
+🌐 **Live Website:** [https://ralizada16092.github.io/PersonalWebsite/](https://ralizada16092.github.io/PersonalWebsite/)
 
 ---
 
@@ -36,22 +36,6 @@ A dark-themed personal portfolio website built with HTML, CSS, and JavaScript as
 - YouTube Embed API
 
 ---
-
-## Project Structure
-portfolio/
-├── index.html        # Home page
-├── about.html        # About page
-├── projects.html     # Projects page
-├── game.html         # Car racing game
-├── css/
-│   └── style.css     # Main stylesheet
-├── js/
-│   └── main.js       # Main JavaScript
-├── images/
-│   └── profile.jpg   # Profile photo
-└── README.md         # This file
----
-
 ## Course Projects
 
 | Project | Description |
@@ -66,7 +50,7 @@ portfolio/
 
 1. Clone the repository:
 ```bash
-   git clone https://github.com/ralizada16092/ralizada16092.github.io
+   git clone https://github.com/ralizada16092/PersonalWebsite.git
 ```
 2. Open `index.html` in your browser or use Live Server in VS Code.
 
