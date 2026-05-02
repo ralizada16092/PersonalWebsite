@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roya Alizada — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">RA_</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="game.html">Game</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="https://github.com/ralizada16092" target="_blank" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+      <a href="https://www.codecademy.com/profiles/ralizade16092" target="_blank" class="cc-link">CC</a>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="game.html">Game</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-inner">
+        <div class="hero-photo">
+  <img src="images/profile.jpeg" alt="Roya Alizada" />
+</div>
+      <div class="hero-text">
+        <div class="hero-tag"><span class="dot"></span> Available for opportunities</div>
+        <h1 class="hero-name">
+          <span class="name-solid">Roya</span><br>
+          <span class="name-outline">Alizada</span>
+        </h1>
+        <p class="hero-role">// IT Student</p>
+        <p class="hero-bio">
+          IT student at <strong>ADA University</strong>, graduating May 2026.
+          Former frontend intern at the <strong>Ministry of Internal Affairs</strong> of Azerbaijan.
+        </p>
+        <div class="hero-ctas">
+          <a href="projects.html" class="btn-primary">View Projects →</a>
+          <a href="about.html" class="btn-ghost">About Me</a>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+          <span class="terminal-title">roya@portfolio ~ bash</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="t-prompt">~$</span> cat profile.json</p>
+          <p class="t-out">{</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Roya Alizada"</span>,</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-str">" IT Student"</span>,</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Baku, Azerbaijan"</span>,</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"university"</span>: <span class="t-str">"ADA University"</span>,</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"skills"</span>: [<span class="t-val">"React"</span>, <span class="t-val">"JS"</span>, <span class="t-val">"Git"</span>],</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"available"</span>: <span class="t-val">true</span></p>
+          <p class="t-out">}</p>
+          <p><span class="t-prompt">~$</span> <span class="t-cursor"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-num">1+</div><div class="stat-label">Years Coding</div></div>
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Projects Built</div></div>
+    <div class="stat"><div class="stat-num">React</div><div class="stat-label">Primary Stack</div></div>
+    <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Graduating</div></div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Technical Skills</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <div class="tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span><span class="tag">React.js</span>
+          <span class="tag">React Hooks</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Backend &amp; DB</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Java</span>
+          <span class="tag">Spring</span><span class="tag">SQL</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <div class="tags">
+          <span class="tag">Git</span><span class="tag">GitHub</span>
+          <span class="tag">Figma</span><span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">Azerbaijani (Native)</span>
+          <span class="tag">English (Fluent)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span class="accent">Roya Alizada</span> — Built with HTML, CSS &amp; JS</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="game.html">Game</a>
+      <a href="https://github.com/ralizada16092" target="_blank">GitHub</a>
+      <a href="https://www.codecademy.com/profiles/ralizade16092" target="_blank">Codecademy</a>
+    </div>
+  </footer>
+  <div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">✕</span>
+  <img src="images/profile.jpeg" alt="Roya Alizada" />
+</div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Car Racing — Roya Alizada</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    .game-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .game-ui {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    canvas {
+      border: 2px solid var(--accent);
+      display: block;
+      background: #111;
+    }
+
+    .game-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 200px;
+    }
+
+    .score-box {
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.8rem;
+      background: var(--surface);
+    }
+    .score-box .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .score-box .value {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .controls-box {
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.8rem;
+      background: var(--surface);
+      font-size: 0.72rem;
+      line-height: 2;
+      color: var(--muted);
+    }
+    .controls-box .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .controls-box span { color: var(--text); }
+
+    .btn-start {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #080c10;
+      padding: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-start:hover { background: #00f0c2; transform: translateY(-2px); }
+
+    .game-over-screen {
+      display: none;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(8,12,16,0.95);
+      border: 1px solid var(--accent);
+      padding: 2.5rem 3rem;
+      text-align: center;
+      z-index: 10;
+    }
+    .game-over-screen h2 {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .game-over-screen p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .game-over-screen.show { display: block; }
+
+    .level-box {
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.8rem;
+      background: var(--surface);
+    }
+    .level-box .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .level-box .value {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">RA_</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="game.html" class="active">Game</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="https://github.com/ralizada16092" target="_blank" title="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+      <a href="https://www.codecademy.com/profiles/ralizade16092" target="_blank" class="cc-link">CC</a>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="game.html">Game</a>
+  </div>
+
+  <section class="page-header">
+    <div class="page-header-inner">
+      <span class="section-num">04</span>
+      <h1>Car Racing</h1>
+      <p>// avoid traffic · survive as long as you can</p>
+    </div>
+  </section>
+
+  <div class="game-wrapper">
+    <div class="game-ui">
+      <div style="position: relative;">
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <div class="game-over-screen" id="gameOverScreen">
+          <h2>GAME OVER</h2>
+          <p>Score: <span id="finalScore">0</span></p>
+          <button class="btn-start" onclick="restartGame()">Play Again</button>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="score-box">
+          <div class="label">// score</div>
+          <div class="value" id="scoreDisplay">0</div>
+        </div>
+        <div class="score-box">
+          <div class="label">// best</div>
+          <div class="value" id="bestDisplay">0</div>
+        </div>
+        <div class="level-box">
+          <div class="label">// level</div>
+          <div class="value" id="levelDisplay">1</div>
+        </div>
+        <button class="btn-start" id="startBtn" onclick="startGame()">Start Game</button>
+        <div class="controls-box">
+          <div class="label">// controls</div>
+          <div>← → <span>Arrow keys</span></div>
+          <div>A D <span>or WASD</span></div>
+          <div>📱 <span>Touch to steer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span class="accent">Roya Alizada</span> — Built with HTML, CSS &amp; JS</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="game.html">Game</a>
+      <a href="https://github.com/ralizada16092" target="_blank">GitHub</a>
+      <a href="https://www.codecademy.com/profiles/ralizade16092" target="_blank">Codecademy</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const ROAD_COLOR = '#1a1a2e';
+    const LANE_COLOR = '#00d4aa';
+    const PLAYER_COLOR = '#00d4aa';
+    const ENEMY_COLORS = ['#ff6b35', '#0099ff', '#ff3366', '#ffcc00'];
+
+    let gameRunning = false;
+    let score = 0;
+    let best = 0;
+    let level = 1;
+    let speed = 4;
+    let frameCount = 0;
+    let animId;
+
+    const roadLeft = 50;
+    const roadRight = 350;
+    const roadWidth = roadRight - roadLeft;
+    const laneCount = 3;
+    const laneWidth = roadWidth / laneCount;
+
+    const laneCenters = [
+      roadLeft + laneWidth * 0.5,
+      roadLeft + laneWidth * 1.5,
+      roadLeft + laneWidth * 2.5,
+    ];
+
+    const player = {
+      lane: 1,
+      x: laneCenters[1],
+      y: 500,
+      w: 36,
+      h: 60,
+      targetX: laneCenters[1],
+    };
+
+    let roadMarkings = [];
+    for (let i = 0; i < 10; i++) {
+      roadMarkings.push({ y: i * 80 });
+    }
+
+    let enemies = [];
+
+    let particles = [];
+
+    function getLaneCenter(lane) {
+      return laneCenters[Math.max(0, Math.min(2, lane))];
+    }
+
+    function spawnEnemy() {
+      const lane = Math.floor(Math.random() * 3);
+      enemies.push({
+        lane,
+        x: getLaneCenter(lane),
+        y: -80,
+        w: 36,
+        h: 60,
+        color: ENEMY_COLORS[Math.floor(Math.random() * ENEMY_COLORS.length)],
+        speed: speed * (0.8 + Math.random() * 0.6),
+      });
+    }
+
+    function spawnParticles(x, y) {
+      for (let i = 0; i < 18; i++) {
+        particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6,
+          alpha: 1,
+          r: Math.random() * 5 + 2,
+          color: ENEMY_COLORS[Math.floor(Math.random() * ENEMY_COLORS.length)],
+        });
+      }
+    }
+
+    function drawRoad() {
+
+      ctx.fillStyle = '#0d0d1a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0a1a0a';
+      ctx.fillRect(0, 0, roadLeft, canvas.height);
+      ctx.fillRect(roadRight, 0, canvas.width - roadRight, canvas.height);
+
+      ctx.fillStyle = ROAD_COLOR;
+      ctx.fillRect(roadLeft, 0, roadWidth, canvas.height);
+
+      ctx.strokeStyle = 'rgba(0,212,170,0.3)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([30, 20]);
+      for (let i = 1; i < laneCount; i++) {
+        const x = roadLeft + laneWidth * i;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = LANE_COLOR;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(roadLeft, 0); ctx.lineTo(roadLeft, canvas.height);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(roadRight, 0); ctx.lineTo(roadRight, canvas.height);
+      ctx.stroke();
+    }
+
+    function drawCar(x, y, w, h, color, isPlayer) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(-w/2, -h/2, w, h, 6);
+      ctx.fill();
+
+      ctx.fillStyle = isPlayer ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.5)';
+      if (isPlayer) {
+        ctx.fillRect(-w/2 + 5, -h/2 + 8, w - 10, h * 0.3);
+      } else {
+        ctx.fillRect(-w/2 + 5, h/2 - 8 - h * 0.3, w - 10, h * 0.3);
+      }
+
+      ctx.fillStyle = '#111';
+      ctx.fillRect(-w/2 - 4, -h/2 + 6, 8, 14);
+      ctx.fillRect(w/2 - 4, -h/2 + 6, 8, 14);
+      ctx.fillRect(-w/2 - 4, h/2 - 20, 8, 14);
+      ctx.fillRect(w/2 - 4, h/2 - 20, 8, 14);
+
+      if (isPlayer) {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(-w/2 + 4, -h/2, 8, 5);
+        ctx.fillRect(w/2 - 12, -h/2, 8, 5);
+        ctx.fillStyle = '#ff3333';
+        ctx.fillRect(-w/2 + 4, h/2 - 5, 8, 5);
+        ctx.fillRect(w/2 - 12, h/2 - 5, 8, 5);
+      } else {
+        ctx.fillStyle = '#ffcc00';
+        ctx.fillRect(-w/2 + 4, h/2 - 5, 8, 5);
+        ctx.fillRect(w/2 - 12, h/2 - 5, 8, 5);
+      }
+
+      ctx.restore();
+    }
+
+    function drawParticles() {
+      particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawHUD() {
+      ctx.fillStyle = 'rgba(0,212,170,0.08)';
+      ctx.fillRect(roadLeft, 0, roadWidth, 36);
+      ctx.fillStyle = LANE_COLOR;
+      ctx.font = '700 13px Space Mono, monospace';
+      ctx.fillText(`SCORE: ${score}`, roadLeft + 10, 22);
+      ctx.fillText(`LVL: ${level}`, roadRight - 80, 22);
+    }
+
+    function checkCollision(a, b) {
+      return Math.abs(a.x - b.x) < (a.w / 2 + b.w / 2) - 4 &&
+             Math.abs(a.y - b.y) < (a.h / 2 + b.h / 2) - 4;
+    }
+
+    function gameLoop() {
+      if (!gameRunning) return;
+      frameCount++;
+      player.x += (player.targetX - player.x) * 0.18;
+
+      roadMarkings.forEach(m => {
+        m.y += speed;
+        if (m.y > canvas.height) m.y = -80;
+      });
+
+      const spawnRate = Math.max(40, 90 - level * 5);
+      if (frameCount % spawnRate === 0) spawnEnemy();
+
+      enemies.forEach(e => { e.y += e.speed; });
+      enemies = enemies.filter(e => e.y < canvas.height + 100);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.04;
+      });
+      particles = particles.filter(p => p.alpha > 0);
+
+      for (let e of enemies) {
+        if (checkCollision(player, e)) {
+          spawnParticles(player.x, player.y);
+          endGame();
+          return;
+        }
+      }
+
+      score++;
+      level = Math.floor(score / 300) + 1;
+      speed = 4 + (level - 1) * 0.8;
+
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('levelDisplay').textContent = level;
+
+      drawRoad();
+      enemies.forEach(e => drawCar(e.x, e.y, e.w, e.h, e.color, false));
+      drawCar(player.x, player.y, player.w, player.h, PLAYER_COLOR, true);
+      drawParticles();
+      drawHUD();
+
+      animId = requestAnimationFrame(gameLoop);
+    }
+
+    function startGame() {
+      if (gameRunning) return;
+      score = 0;
+      level = 1;
+      speed = 4;
+      frameCount = 0;
+      enemies = [];
+      particles = [];
+      player.lane = 1;
+      player.x = getLaneCenter(1);
+      player.targetX = getLaneCenter(1);
+      document.getElementById('gameOverScreen').classList.remove('show');
+      document.getElementById('scoreDisplay').textContent = '0';
+      document.getElementById('levelDisplay').textContent = '1';
+      document.getElementById('startBtn').textContent = 'Restart';
+      gameRunning = true;
+      gameLoop();
+    }
+
+    function restartGame() {
+      cancelAnimationFrame(animId);
+      gameRunning = false;
+      startGame();
+    }
+
+    function endGame() {
+      gameRunning = false;
+      cancelAnimationFrame(animId);
+      if (score > best) {
+        best = score;
+        document.getElementById('bestDisplay').textContent = best;
+      }
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('gameOverScreen').classList.add('show');
+
+      drawRoad();
+      enemies.forEach(e => drawCar(e.x, e.y, e.w, e.h, e.color, false));
+      drawParticles();
+      drawHUD();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!gameRunning) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        if (player.lane > 0) {
+          player.lane--;
+          player.targetX = getLaneCenter(player.lane);
+        }
+      }
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        if (player.lane < 2) {
+          player.lane++;
+          player.targetX = getLaneCenter(player.lane);
+        }
+      }
+    });
+
+    let touchStartX = 0;
+    canvas.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+    canvas.addEventListener('touchend', (e) => {
+      if (!gameRunning) return;
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (diff > 30 && player.lane < 2) { player.lane++; player.targetX = getLaneCenter(player.lane); }
+      if (diff < -30 && player.lane > 0) { player.lane--; player.targetX = getLaneCenter(player.lane); }
+    });
+
+
+    drawRoad();
+    drawCar(player.x, player.y, player.w, player.h, PLAYER_COLOR, true);
+  </script>
+</body>
+</html>
